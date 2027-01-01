@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>胡桃的自习室</title>
+<style>
+/* ============ Material Design 3 · seed #F06E81（浅色调色板） ============ */
+:root{
+  --md-primary:#B3284B; --md-on-primary:#FFFFFF;
+  --md-primary-container:#FFD9DE; --md-on-primary-container:#400017;
+  --md-secondary:#74565B; --md-on-secondary:#FFFFFF;
+  --md-secondary-container:#FFD9DE; --md-on-secondary-container:#2B1419;
+  --md-tertiary:#7D5636; --md-tertiary-container:#FFDCC2; --md-on-tertiary-container:#301900;
+  --md-error:#BA1A1A; --md-on-error:#FFFFFF;
+  --md-surface:#FFF8F7; --md-on-surface:#22191B;
+  --md-surface-dim:#EED8D8;
+  --md-surface-container-lowest:#FFFFFF;
+  --md-surface-container-low:#FFF1F0;
+  --md-surface-container:#FCEEEE;
+  --md-surface-container-high:#F6E9E8;
+  --md-surface-container-highest:#F0E3E2;
+  --md-on-surface-variant:#534345; --md-outline:#857375; --md-outline-variant:#D7C1C4;
+  --md-inverse-surface:#382E2F; --md-inverse-on-surface:#FFEDEC;
+  --md-e1:0 1px 2px rgba(34,25,27,.10),0 1px 3px 1px rgba(34,25,27,.06);
+  --md-e2:0 1px 2px rgba(34,25,27,.12),0 2px 6px 2px rgba(34,25,27,.08);
+  --md-e3:0 4px 8px 3px rgba(34,25,27,.10),0 1px 3px rgba(34,25,27,.12);
+}
+/* ============ MD3 深色调色板（同 seed 暗色方案） ============ */
+body.dark{
+  --md-primary:#FFB2BB; --md-on-primary:#670020;
+  --md-primary-container:#900F35; --md-on-primary-container:#FFD9DE;
+  --md-secondary:#E6BDC3; --md-on-secondary:#46292F;
+  --md-secondary-container:#5E3E44; --md-on-secondary-container:#FFD9DE;
+  --md-tertiary:#FFB88C; --md-tertiary-container:#5D3A1D; --md-on-tertiary-container:#FFDCC2;
+  --md-error:#FFB4AB; --md-on-error:#620001;
+  --md-surface:#191113; --md-on-surface:#ECE0E0;
+  --md-surface-dim:#191113;
+  --md-surface-container-lowest:#140C0E;
+  --md-surface-container-low:#22191B;
+  --md-surface-container:#271E20;
+  --md-surface-container-high:#32292B;
+  --md-surface-container-highest:#3D3435;
+  --md-on-surface-variant:#D3C2C3; --md-outline:#9C8B8D; --md-outline-variant:#504345;
+  --md-inverse-surface:#ECE0E0; --md-inverse-on-surface:#382E2F;
+  --md-e1:0 1px 2px rgba(0,0,0,.4),0 1px 3px 1px rgba(0,0,0,.3);
+  --md-e2:0 1px 2px rgba(0,0,0,.4),0 2px 6px 2px rgba(0,0,0,.3);
+  --md-e3:0 4px 8px 3px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.4);
+}
+body.dark .icon-btn:hover{background:rgba(236,224,224,.10)}
+body.dark .icon-btn:active{background:rgba(236,224,224,.16)}
+body.dark .btn-filled:hover{background:#FF7E95}
+body.dark .btn-text:hover{background:rgba(255,178,187,.10)}
+body.dark #modal,body.dark #confirm{background:rgba(0,0,0,.6)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:"Roboto","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  color:var(--md-on-surface);background:var(--md-surface);
+  display:flex;flex-direction:column;
+}
+/* ============ Top App Bar ============ */
+#appbar{height:64px;flex:none;display:flex;align-items:center;gap:4px;padding:0 8px 0 16px;
+  background:var(--md-surface-container);cursor:default}
+#appbar .title{font-size:18px;font-weight:500;letter-spacing:.2px;flex:1;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.icon-btn{width:44px;height:44px;border:none;border-radius:50%;background:transparent;cursor:pointer;
+  color:var(--md-on-surface-variant);font-size:16px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;line-height:1;font-family:inherit}
+.icon-btn:hover{background:rgba(34,25,27,.08)}
+.icon-btn:active{background:rgba(34,25,27,.12)}
+.icon-btn.active{color:var(--md-primary)}
+/* ============ 内容区 ============ */
+main{flex:1;overflow-y:auto;padding:12px 12px 20px;scrollbar-width:thin;
+  scrollbar-color:var(--md-outline-variant) transparent}
+main::-webkit-scrollbar{width:6px}
+main::-webkit-scrollbar-thumb{background:var(--md-outline-variant);border-radius:3px}
+/* MD3 Card */
+.card{background:var(--md-surface-container-low);border-radius:16px;padding:16px;margin-bottom:12px;
+  box-shadow:var(--md-e1)}
+.card.tonal{background:var(--md-surface-container)}
+.card h3{font-size:16px;font-weight:500;line-height:1.4}
+.cardhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.cardhead .sub{font-size:12px;color:var(--md-on-surface-variant);font-weight:400}
+/* ============ 按钮（MD3） ============ */
+.btn{border:none;border-radius:999px;padding:10px 24px;font-size:14px;font-weight:500;
+  letter-spacing:.1px;cursor:pointer;font-family:inherit;transition:box-shadow .15s,background .15s}
+.btn-filled{background:var(--md-primary);color:var(--md-on-primary);box-shadow:none}
+.btn-filled:hover{box-shadow:var(--md-e1);background:#A32344}
+.btn-tonal{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+.btn-tonal:hover{box-shadow:var(--md-e1)}
+.btn-text{background:transparent;color:var(--md-primary)}
+.btn-text:hover{background:rgba(179,40,75,.08)}
+.btnrow{display:flex;gap:12px;justify-content:center}
+/* MD3 Segmented Button */
+.seg{display:inline-flex;border:1px solid var(--md-outline);border-radius:999px;overflow:hidden;
+  background:transparent}
+.seg button{border:none;background:transparent;padding:9px 20px;font-size:13px;font-weight:500;
+  color:var(--md-on-surface-variant);cursor:pointer;font-family:inherit;display:flex;align-items:center;
+  gap:6px;position:relative}
+.seg button+button{border-left:1px solid var(--md-outline)}
+.seg button.on{background:var(--md-secondary-container);color:var(--md-on-secondary-container);font-weight:600}
+.seg button.on::before{content:"✓";font-size:12px}
+/* MD3 Switch */
+.sw{width:52px;height:32px;border-radius:999px;background:var(--md-surface-container-highest);
+  border:2px solid var(--md-outline);position:relative;cursor:pointer;transition:all .2s;flex:none}
+.sw::after{content:"";position:absolute;left:6px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;border-radius:50%;background:var(--md-outline);transition:all .2s}
+.sw.on{background:var(--md-primary);border-color:var(--md-primary)}
+.sw.on::after{left:24px;width:24px;height:24px;background:var(--md-on-primary)}
+/* ============ 胡桃舞台 ============ */
+#stage{position:relative;min-height:260px;display:flex;align-items:flex-end;justify-content:center}
+#pet{position:relative;width:190px;height:215px;display:flex;align-items:flex-end;justify-content:center}
+#petimg{max-width:185px;max-height:210px;filter:drop-shadow(0 8px 16px rgba(34,25,27,.25));
+  transition:opacity .35s;animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.015)}}
+#petimg.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.86) rotate(-4deg)}60%{transform:scale(1.06) rotate(2deg)}100%{transform:scale(1)}}
+#bubble{position:absolute;top:4px;left:50%;transform:translateX(-50%) scale(.92);
+  max-width:320px;background:var(--md-inverse-surface);color:var(--md-inverse-on-surface);
+  border-radius:16px 16px 4px 16px;padding:10px 16px;font-size:13.5px;line-height:1.55;
+  box-shadow:var(--md-e2);opacity:0;transition:all .25s;pointer-events:none}
+#bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
+/* 状态 chips */
+#chips{position:absolute;top:4px;left:4px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.chip{background:var(--md-surface-container-highest);color:var(--md-on-surface-variant);
+  border-radius:8px;padding:5px 12px;font-size:12px;font-weight:500}
+.chip b{color:var(--md-primary);font-weight:600}
+/* ============ 计时器 ============ */
+#timerCard{display:flex;flex-direction:column;align-items:center;gap:14px}
+#ring{position:relative;width:200px;height:200px}
+#ring svg{transform:rotate(-90deg)}
+#ring .track{stroke:var(--md-surface-container-highest);stroke-width:10;fill:none}
+#ring .prog{stroke:var(--md-primary);stroke-width:10;fill:none;stroke-linecap:round;
+  transition:stroke-dashoffset 1s linear}
+#ringTxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#ringTime{font-size:44px;font-weight:400;letter-spacing:.5px;font-variant-numeric:tabular-nums;
+  color:var(--md-on-surface)}
+#ringMode{font-size:12.5px;color:var(--md-on-surface-variant);margin-top:2px}
+#pomos{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;min-height:18px}
+.pomo{width:15px;height:15px;border-radius:4px;background:var(--md-primary);
+  box-shadow:var(--md-e1);animation:pop .4s ease}
+/* 时长设置 */
+#timeCfg{display:flex;flex-direction:column;gap:14px;width:100%;margin-top:4px}
+.sliderow{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--md-on-surface-variant)}
+.sliderow label{width:60px;flex:none}
+.sliderow output{width:44px;text-align:right;color:var(--md-primary);font-weight:600;font-size:13px}
+/* MD3 slider */
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:20px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;
+  background:linear-gradient(to right,var(--md-primary) var(--fill,40%),var(--md-surface-container-highest) var(--fill,40%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:20px;border-radius:2px;
+  background:var(--md-primary);margin-top:-8px;box-shadow:0 0 0 6px transparent;transition:box-shadow .15s}
+input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(179,40,75,.14)}
+.chkrow{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--md-on-surface-variant)}
+.chkrow .txt{flex:1;line-height:1.4}
+/* ============ 任务（MD3 List） ============ */
+#taskAdd{display:flex;gap:10px;margin-bottom:10px}
+.md-field{flex:1;display:flex;align-items:center;background:var(--md-surface-container-highest);
+  border-radius:8px;border-bottom:1px solid var(--md-on-surface-variant);height:44px;padding:0 14px}
+.md-field input{flex:1;border:none;background:transparent;outline:none;font-size:14px;
+  font-family:inherit;color:var(--md-on-surface);-webkit-user-select:text;user-select:text}
+#taskList{display:flex;flex-direction:column}
+.task{display:flex;align-items:center;gap:14px;padding:10px 4px;border-bottom:1px solid var(--md-outline-variant);
+  cursor:pointer;font-size:14px;min-height:48px}
+.task:last-child{border-bottom:none}
+.task .box{width:18px;height:18px;border-radius:4px;border:2px solid var(--md-on-surface-variant);flex:none;
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--md-on-primary)}
+.task.done .box{background:var(--md-primary);border-color:var(--md-primary)}
+.task.done .tt{text-decoration:line-through;color:var(--md-on-surface-variant)}
+.task .tt{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task .del{border:none;background:none;color:var(--md-outline);cursor:pointer;font-size:15px;
+  width:36px;height:36px;border-radius:50%}
+.task .del:hover{background:rgba(34,25,27,.08);color:var(--md-error)}
+.task.empty{color:var(--md-on-surface-variant);justify-content:center;font-size:13px;min-height:40px}
+/* ============ 周统计 ============ */
+#weekChart{display:flex;align-items:flex-end;gap:10px;height:100px;padding-top:6px}
+.wcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.wbar{width:60%;max-width:28px;border-radius:6px 6px 2px 2px;background:var(--md-primary);
+  min-height:4px;transition:height .4s ease}
+.wbar.zero{background:var(--md-surface-container-highest)}
+.wday{font-size:11px;color:var(--md-on-surface-variant)}
+.whour{font-size:10.5px;color:var(--md-primary);font-weight:600;min-height:14px}
+/* ============ 白噪音 chips ============ */
+#noiseRow{display:flex;gap:8px;flex-wrap:wrap}
+.nchip{border:1px solid var(--md-outline-variant);background:transparent;color:var(--md-on-surface-variant);
+  border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;
+  transition:all .15s}
+.nchip:hover{background:rgba(34,25,27,.05)}
+.nchip.on{background:var(--md-secondary-container);color:var(--md-on-secondary-container);
+  border-color:transparent;font-weight:600}
+/* ============ 打卡墙 ============ */
+#calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cell{aspect-ratio:1;border-radius:8px;background:var(--md-surface-container-highest);display:flex;
+  align-items:center;justify-content:center;font-size:10.5px;color:var(--md-on-surface-variant);
+  position:relative}
+.cell.done{background:var(--md-primary);color:var(--md-on-primary);font-weight:600}
+.cell.today{outline:2px solid var(--md-primary);outline-offset:1px}
+.cell.done::after{content:"✓";position:absolute;top:-2px;right:1px;font-size:8px;color:#fff}
+#streakRow{display:flex;justify-content:space-between;margin-top:12px;font-size:12.5px;color:var(--md-on-surface-variant)}
+#streakRow b{color:var(--md-primary);font-size:16px;font-weight:600}
+/* ============ 聊天 ============ */
+#chatBox{max-height:220px;overflow-y:auto;scrollbar-width:none;margin-bottom:10px}
+#chatBox::-webkit-scrollbar{display:none}
+.msg{display:flex;margin-bottom:10px;animation:fadeUp .25s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg .bub{max-width:82%;padding:9px 14px;border-radius:16px;font-size:13.5px;line-height:1.55}
+.msg.me{justify-content:flex-end}
+.msg.me .bub{background:var(--md-primary);color:var(--md-on-primary);border-bottom-right-radius:4px}
+.msg.ku .bub{background:var(--md-surface-container-highest);color:var(--md-on-surface);border-bottom-left-radius:4px}
+#chatRow{display:flex;gap:10px;align-items:center}
+/* ============ 分享卡 ============ */
+#shareCard{background:var(--md-primary-container)}
+#shareCard h3{color:var(--md-on-primary-container)}
+#shareCard p{font-size:13px;color:var(--md-on-primary-container);opacity:.85;margin:6px 0 14px;line-height:1.6}
+/* ============ 设置弹层（MD3 Dialog） ============ */
+#modal{position:fixed;inset:0;background:rgba(34,25,27,.45);
+  display:none;align-items:center;justify-content:center;z-index:50}
+#modal.show{display:flex}
+#modalCard{width:88%;max-width:400px;background:var(--md-surface-container-high);border-radius:28px;
+  padding:24px;box-shadow:var(--md-e3)}
+#modalCard h3{font-size:20px;font-weight:500;margin-bottom:18px}
+.fld{margin-bottom:14px}
+.fld label{font-size:12px;color:var(--md-on-surface-variant);display:block;margin-bottom:5px}
+.fld input{width:100%;border:none;border-bottom:1px solid var(--md-on-surface-variant);
+  background:var(--md-surface-container-highest);border-radius:8px 8px 0 0;padding:11px 14px;font-size:14px;
+  outline:none;-webkit-user-select:text;user-select:text;font-family:inherit;color:var(--md-on-surface)}
+.fld input:focus{border-bottom:2px solid var(--md-primary)}
+.switchrow{display:flex;justify-content:space-between;align-items:center;margin:18px 0;font-size:14px}
+canvas{display:none}
+.hint{font-size:11px;color:var(--md-on-surface-variant);margin-top:4px;line-height:1.5}
+.btn-text.danger{color:var(--md-error)}
+.btn-filled.danger-btn{background:var(--md-error);color:var(--md-on-error)}
+#confirm{position:fixed;inset:0;background:rgba(34,25,27,.55);
+  display:none;align-items:center;justify-content:center;z-index:55}
+#confirm.show{display:flex}
+.confirmCard{width:80%;max-width:340px;background:var(--md-surface-container-high);border-radius:28px;
+  padding:24px;box-shadow:var(--md-e3)}
+.confirmCard h3{font-size:20px;font-weight:500;margin-bottom:10px}
+.confirmCard p{font-size:14px;line-height:1.6;color:var(--md-on-surface-variant);margin-bottom:18px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:var(--md-inverse-surface);color:var(--md-inverse-on-surface);padding:10px 20px;
+  border-radius:8px;font-size:13px;opacity:0;transition:all .25s;pointer-events:none;z-index:60;
+  box-shadow:var(--md-e3)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="appbar">
+  <span class="title">胡桃的自习室</span>
+  <button class="icon-btn" id="btnTop" title="窗口置顶">▲</button>
+  <button class="icon-btn" id="btnSet" title="设置">⚙</button>
+  <button class="icon-btn" id="btnMin" title="最小化">─</button>
+  <button class="icon-btn" id="btnQuit" title="退出">✕</button>
+</div>
+<main>
+  <div class="card tonal">
+    <div id="stage">
+      <div id="chips">
+        <span class="chip">第 <b id="bDays">1</b> 天</span>
+        <span class="chip">好感 <b id="bAff">0</b> ♥</span>
+      </div>
+      <div id="bubble"></div>
+      <div id="pet"><img id="petimg" alt=""></div>
+    </div>
+  </div>
+
+  <div class="card" id="timerCard">
+    <div class="seg">
+      <button id="mdFocus" class="on">番茄专注</button>
+      <button id="mdStopwatch">自由秒表</button>
+    </div>
+    <div id="ring">
+      <svg width="200" height="200">
+        <circle class="track" cx="100" cy="100" r="86"/>
+        <circle class="prog" id="prog" cx="100" cy="100" r="86"
+          stroke-dasharray="540.4" stroke-dashoffset="540.4"/>
+      </svg>
+      <div id="ringTxt"><div id="ringTime">25:00</div><div id="ringMode">点击开始，进入专注</div></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn btn-filled" id="btnStart">开始专注</button>
+      <button class="btn btn-text" id="btnStop" style="display:none">放弃</button>
+    </div>
+    <div id="pomos"></div>
+    <div id="timeCfg">
+      <div class="sliderow"><label>专注时长</label>
+        <input type="range" id="cFocus" min="5" max="60" step="5"><output id="oFocus">25分</output></div>
+      <div class="sliderow"><label>休息时长</label>
+        <input type="range" id="cBreak" min="1" max="15" step="1"><output id="oBreak">5分</output></div>
+      <div class="chkrow"><span class="txt">严格模式：专注中切走窗口，胡桃会生气扣好感</span>
+        <div class="sw" id="cStrict"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cardhead"><h3>今日任务</h3><span class="sub">番茄和任务一起完成才有成就感</span></div>
+    <div id="taskAdd">
+      <div class="md-field"><input id="taskInput" placeholder="写下要做的事，回车添加…" maxlength="40"></div>
+      <button class="btn btn-tonal" style="padding:10px 20px" id="btnTaskAdd">添加</button>
+    </div>
+    <div id="taskList"></div>
+  </div>
+
+  <div class="card">
+    <div class="cardhead"><h3>本周专注</h3><span class="sub" id="weekTotal"></span></div>
+    <div id="weekChart"></div>
+  </div>
+
+  <div class="card">
+    <div class="cardhead"><h3>白噪音</h3><span class="sub">纯本地合成，不联网</span></div>
+    <div id="noiseRow">
+      <button class="nchip" id="nRain">雨声</button>
+      <button class="nchip" id="nWind">风声</button>
+      <button class="nchip" id="nSea">海浪</button>
+      <button class="nchip" id="nCafe">教室底噪</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cardhead"><h3>打卡墙</h3><span class="sub" id="calMonth"></span></div>
+    <div id="calGrid"></div>
+    <div id="streakRow">
+      <span>连续 <b id="stStreak">0</b> 天</span>
+      <span>本月 <b id="stMonth">0</b> 个番茄</span>
+      <span>累计 <b id="stTotal">0</b> 小时</span>
+    </div>
+  </div>
+
+  <div class="card" id="shareCard">
+    <h3>晒一晒</h3>
+    <p>把今天和胡桃的战果生成一张分享图，发群里馋死他们。</p>
+    <button class="btn btn-filled" id="btnShare">生成分享图</button>
+  </div>
+
+  <div class="card">
+    <div id="chatBox"></div>
+    <div id="chatRow">
+      <div class="md-field" style="flex:1"><input id="chatInput" placeholder="跟胡桃说点什么…（回车发送）" maxlength="120"></div>
+      <button class="icon-btn" id="btnSend" title="发送" style="color:var(--md-primary)">➤</button>
+    </div>
+  </div>
+</main>
+
+<div id="modal">
+  <div id="modalCard">
+    <h3>设置</h3>
+    <div class="fld"><label>API 地址</label><input id="fEp" placeholder="https://api.sample.net/v1/chat/completions"><div class="hint">OpenAI兼容，如使用ollama则填写http://127.0.0.1:11434/v1/chat/completions；留空则用本地台词</div></div>
+    <div class="fld"><label>模型名</label><input id="fModel" placeholder="例如: GLM-4.7-Flash或qwen2.5:7b"></div>
+    <div class="fld"><label>API Key</label><input id="fKey" type="password"><div class="hint">如果使用ollama 此处输入ollama即可</div></div>
+    <div class="switchrow"><span>开机自动运行</span>
+      <div class="sw" id="fAuto"></div></div>
+    <div class="switchrow"><span>深色模式</span>
+      <div class="sw" id="fDark"></div></div>
+    <div class="btnrow" style="justify-content:flex-end;margin-top:6px">
+      <button class="btn btn-text danger" id="mReset">重置数据</button>
+      <button class="btn btn-text" id="mClose">关闭</button>
+      <button class="btn btn-filled" id="mSave">保存</button>
+    </div>
+  </div>
+</div>
+<div id="confirm">
+  <div class="confirmCard">
+    <h3>重置所有数据？</h3>
+    <p>打卡记录、番茄钟、任务、好感度将全部清空，且无法恢复。确定要重置吗？</p>
+    <div class="btnrow" style="justify-content:flex-end">
+      <button class="btn btn-text" id="cNo">取消</button>
+      <button class="btn btn-filled danger-btn" id="cYes">确认重置</button>
+    </div>
+  </div>
+</div>
+<canvas id="shareCv" width="750" height="1000"></canvas>
+<div id="toast"></div>
+
+<script>
+/* ================= 数据 ================= */
+const $=s=>document.querySelector(s);
+const api=()=>window.pywebview&&window.pywebview.api;
+let S={firstMeet:Date.now(),aff:0,checkins:{},pomos:{},minutes:{},history:[],tasks:{}};
+let U={focusMin:25,breakMin:5,strict:false,mode:'focus'};
+let cfg={endpoint:'',model:'',apiKey:''};
+let FACES=[],RES='';
+const CIRC=540.4;
+
+function save(){api()&&api().save_state(JSON.stringify(S))}
+function saveU(){localStorage.setItem('kurumiU',JSON.stringify(U))}
+function days(){return Math.floor((Date.now()-S.firstMeet)/864e5)}
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function toast(t){const x=$('#toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2200)}
+
+/* ================= 窗口拖动 + 系统菜单 ================= */
+$('#appbar').addEventListener('mousedown',e=>{
+  if(e.button!==0)return;
+  if(e.target.closest('.icon-btn'))return;
+  if(api()&&api().start_drag)api().start_drag();
+});
+window.addEventListener('mouseup',()=>api()&&api().stop_drag&&api().stop_drag());
+$('#appbar').addEventListener('dblclick',e=>{
+  if(!e.target.closest('.icon-btn')&&api()&&api().minimize)api().minimize();
+});
+document.addEventListener('keydown',e=>{
+  if(e.altKey&&e.code==='Space'){e.preventDefault();api()&&api().sys_menu&&api().sys_menu()}
+},true);
+
+/* ================= 胡桃 ================= */
+async function loadFaces(){
+  if(api()&&api().faces){
+    try{
+      const [base,files]=await Promise.all([api().res_base(),api().faces()]);
+      RES=base;FACES=(files||[]).map(f=>base+encodeURIComponent(f));
+    }catch(e){}
+  }
+  if(!FACES.length)FACES=['assets/stickers/1.png'];
+  FACES.forEach(f=>{const i=new Image();i.src=f});
+}
+let curFace='';
+function showFace(){
+  if(!FACES.length)return;
+  let f=FACES[Math.floor(Math.random()*FACES.length)];
+  if(f===curFace&&FACES.length>1)f=FACES[(FACES.indexOf(f)+1)%FACES.length];
+  curFace=f;
+  const img=$('#petimg');img.style.opacity=0;
+  setTimeout(()=>{img.src=f;
+    img.onload=()=>{img.style.opacity=1;
+      img.classList.remove('pop');void img.offsetWidth;img.classList.add('pop')};
+    img.onerror=()=>{img.style.opacity=0}},180);
+}
+let bubTimer=null;
+function say(t,ms=6000){
+  const b=$('#bubble');b.textContent=t;b.classList.add('show');
+  clearTimeout(bubTimer);bubTimer=setTimeout(()=>b.classList.remove('show'),ms);
+}
+function bump(n){
+  const old=S.aff;S.aff=Math.max(0,Math.min(100,S.aff+n));save();
+  $('#bAff').textContent=S.aff;
+  if(S.aff>=80&&old<80)say('你最近学得好认真…好感度快满啦！♡',8000);
+}
+
+/* ================= 计时器 ================= */
+let mode='idle',remain=0,total=0,elapsed=0,tick=null,penalized=false;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function focusSec(){return U.focusMin*60}
+function breakSec(){return U.breakMin*60}
+function paint(){
+  if(mode==='sw'){
+    $('#ringTime').textContent=fmt(elapsed);
+    $('#prog').style.strokeDashoffset=CIRC*(1-(elapsed%focusSec())/focusSec());
+    $('#ringMode').textContent='秒表计时中…'+(elapsed>=focusSec()?'（已超一个番茄）':'');
+    return;
+  }
+  $('#ringTime').textContent=fmt(remain);
+  $('#prog').style.strokeDashoffset=CIRC*(1-(total?remain/total:1));
+  $('#ringMode').textContent={focus:'专注中…别走开',brk:'休息中…喝口水',idle:U.mode==='sw'?'秒表模式，计时不停':'点击开始，进入专注'}[mode]||'';
+}
+function startTimer(m){
+  mode=m;penalized=false;
+  if(m==='sw'){elapsed=0;paint();}
+  else{remain=total=(m==='focus'?focusSec():breakSec());paint();}
+  $('#btnStart').style.display='none';$('#btnStop').style.display='';
+  clearInterval(tick);
+  tick=setInterval(()=>{
+    if(mode==='sw'){elapsed++;if(elapsed%600===0)bump(1)}
+    else{remain--;if(remain<=0){clearInterval(tick);finish()}}
+    paint();
+  },1000);
+  if(m==='focus'){
+    say(['开始！这'+U.focusMin+'分钟你的眼里只有学习！','专注模式ON！我看着你呢♡','冲！输了今晚不许睡！'][Math.floor(Math.random()*3)],6000);
+    showFace();
+  }
+}
+function stopTimer(){
+  const wasSw=mode==='sw';
+  mode='idle';clearInterval(tick);remain=total=focusSec();paint();
+  $('#btnStart').style.display='';$('#btnStop').style.display='none';
+  if(wasSw&&elapsed>0){logMinutes(elapsed);toast('秒表记录 '+fmt(elapsed)+' 已计入统计')}
+  showFace();say('才坚持一会儿嘛…再开一个！',5000);
+}
+function logMinutes(sec){
+  const k=todayKey();S.minutes[k]=(S.minutes[k]||0)+Math.max(1,Math.round(sec/60));save();renderWeek();
+}
+function finish(){
+  if(mode==='focus'){
+    const k=todayKey();
+    S.pomos[k]=(S.pomos[k]||0)+1;
+    S.checkins[k]=true;
+    S.minutes[k]=(S.minutes[k]||0)+U.focusMin;
+    bump(3);save();renderPomos();renderCal();renderWeek();
+    say(['呼…完成一个！站起来动一动！','厉害！休息'+U.breakMin+'分钟，不许刷短视频！','这个番茄归你了，喝水去！'][Math.floor(Math.random()*3)],8000);
+    showFace();beep();notify('番茄完成！','专注 '+U.focusMin+' 分钟达成，休息一下吧');
+    startTimer('brk');
+  }else{
+    say('休息结束！回到椅子上！新的一轮，冲鸭！',6000);
+    showFace();beep();notify('休息结束','该回去学习了！');
+    mode='idle';paint();
+    $('#btnStart').style.display='';$('#btnStop').style.display='none';
+  }
+}
+function renderPomos(){
+  const n=S.pomos[todayKey()]||0;
+  $('#pomos').innerHTML='<span style="font-size:11.5px;color:var(--md-on-surface-variant);align-self:center">今日</span>'+
+    Array(Math.min(n,20)).fill('<i class="pomo"></i>').join('')+
+    (n>20?'<span style="font-size:11px;color:var(--md-primary)">+'+(n-20)+'</span>':'');
+}
+function beep(){
+  try{const ac=new AudioContext(),o=ac.createOscillator(),g=ac.createGain();
+  o.connect(g);g.connect(ac.destination);o.frequency.value=880;
+  g.gain.setValueAtTime(.18,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.6);
+  o.start();o.stop(ac.currentTime+.6)}catch(e){}
+}
+function notify(t,body){
+  try{if(Notification&&Notification.permission==='granted')new Notification(t,{body})}catch(e){}
+}
+window.addEventListener('blur',()=>{
+  if(U.strict&&mode==='focus'&&!penalized){
+    penalized=true;bump(-2);showFace();
+    say('你切走了…好感度-2！给我回来！',7000);
+  }
+});
+window.addEventListener('focus',()=>{
+  if(U.strict&&mode==='focus'&&penalized){penalized=false;say('哼…这次原谅你，继续！',4000)}
+});
+function setMode(m){
+  U.mode=m;saveU();
+  $('#mdFocus').classList.toggle('on',m==='focus');
+  $('#mdStopwatch').classList.toggle('on',m==='sw');
+  $('#btnStart').textContent=m==='sw'?'开始计时':'开始专注';
+  if(mode==='idle'){total=focusSec();remain=total;paint()}
+}
+
+/* ================= 今日任务 ================= */
+function renderTasks(){
+  const list=$('#taskList'),arr=S.tasks[todayKey()]||[];
+  if(!arr.length){list.innerHTML='<div class="task empty">今天还没有任务，写下第一条</div>';return}
+  list.innerHTML='';
+  arr.forEach((t,i)=>{
+    const el=document.createElement('div');
+    el.className='task'+(t.done?' done':'');
+    el.innerHTML='<span class="box">'+(t.done?'✓':'')+'</span><span class="tt"></span><button class="del">✕</button>';
+    el.querySelector('.tt').textContent=t.text;
+    el.querySelector('.box').onclick=e=>{e.stopPropagation();t.done=!t.done;save();renderTasks();
+      if(t.done){bump(1);showFace();say(['任务+1！你越来越强了','又干掉一件！还剩几个？'][Math.floor(Math.random()*2)],5000)}};
+    el.querySelector('.del').onclick=e=>{e.stopPropagation();arr.splice(i,1);save();renderTasks()};
+    list.appendChild(el);
+  });
+}
+function addTask(){
+  const inp=$('#taskInput'),t=inp.value.trim();if(!t)return;
+  inp.value='';
+  const k=todayKey();if(!S.tasks[k])S.tasks[k]=[];
+  S.tasks[k].push({text:t,done:false});save();renderTasks();
+}
+
+/* ================= 本周统计 ================= */
+function renderWeek(){
+  const daysL=['一','二','三','四','五','六','日'];
+  const now=new Date(),dow=(now.getDay()+6)%7;
+  let bars='',sum=0;const hrs=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(now);d.setDate(now.getDate()-i);
+    const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const h=((S.minutes[k]||0)+(S.pomos[k]||0)*U.focusMin)/60;
+    hrs.push(h);sum+=h;
+  }
+  const mx=Math.max(...hrs,1);
+  for(let i=0;i<7;i++){
+    const h=hrs[i],wd=daysL[(dow-6+i+7)%7];
+    bars+='<div class="wcol"><span class="whour">'+(h?h.toFixed(1):'')+'</span>'+
+      '<div class="wbar'+(h?'':' zero')+'" style="height:'+Math.max(4,h/mx*66)+'px"></div>'+
+      '<span class="wday">'+wd+'</span></div>';
+  }
+  $('#weekChart').innerHTML=bars;
+  $('#weekTotal').textContent='本周 '+sum.toFixed(1)+' 小时';
+}
+
+/* ================= 白噪音 ================= */
+let noiseCtx=null,noises={};
+function getCtx(){if(!noiseCtx)noiseCtx=new (window.AudioContext||window.webkitAudioContext)();return noiseCtx}
+function makeNoise(type){
+  const ac=getCtx(),len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
+  let last=0;
+  for(let i=0;i<len;i++){
+    const w=Math.random()*2-1;
+    if(type==='rain')d[i]=(w*.35+last*.6)/1.6,last=w;
+    else if(type==='wind'){last+=(w*.02-last)*.01;d[i]=last*6}
+    else if(type==='sea'){last+=(w*.05-last)*.005;d[i]=last*8*(0.6+0.4*Math.sin(i/ac.sampleRate*0.12))}
+    else d[i]=w*.12;
+  }
+  const src=ac.createBufferSource();src.buffer=buf;src.loop=true;
+  const g=ac.createGain();g.gain.value=0;
+  src.connect(g);g.connect(ac.destination);src.start();
+  noises[type]={src,g,on:false};
+}
+function toggleNoise(type){
+  const b=$('#n'+type[0].toUpperCase()+type.slice(1));
+  if(!noises[type])makeNoise(type);
+  const n=noises[type],ac=getCtx();
+  if(ac.state==='suspended')ac.resume();
+  n.on=!n.on;
+  n.g.gain.linearRampToValueAtTime(n.on?.5:.0001,ac.currentTime+.4);
+  b.classList.toggle('on',n.on);
+}
+
+/* ================= 打卡墙 ================= */
+function renderCal(){
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth();
+  $('#calMonth').textContent=y+'年'+(m+1)+'月';
+  const first=new Date(y,m,1),daysIn=new Date(y,m+1,0).getDate();
+  let off=(first.getDay()+6)%7;
+  let html='';
+  ['一','二','三','四','五','六','日'].forEach(w=>html+='<div class="cell" style="background:none">'+w+'</div>');
+  for(let i=0;i<off;i++)html+='<div class="cell" style="background:transparent"></div>';
+  let monthCnt=0;
+  for(let d=1;d<=daysIn;d++){
+    const k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const done=!!S.checkins[k];monthCnt+=S.pomos[k]||0;
+    html+='<div class="cell'+(done?' done':'')+(d===now.getDate()?' today':'')+'">'+d+'</div>';
+  }
+  $('#calGrid').innerHTML=html;
+  $('#stMonth').textContent=monthCnt;
+  $('#stTotal').textContent=(Object.values(S.pomos).reduce((a,b)=>a+b,0)*U.focusMin/60+Object.values(S.minutes).reduce((a,b)=>a+b,0)/60).toFixed(1);
+  let st=0,d=new Date();
+  for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    if(S.checkins[k]){st++;d.setDate(d.getDate()-1)}else break}
+  $('#stStreak').textContent=st;
+}
+
+/* ================= 聊天 ================= */
+function addMsg(role,text){
+  S.history.push({role,content:text});
+  if(S.history.length>100)S.history=S.history.slice(-100);
+  const box=$('#chatBox');
+  const div=document.createElement('div');
+  div.className='msg '+(role==='user'?'me':'ku');
+  div.innerHTML='<div class="bub"></div>';
+  div.querySelector('.bub').textContent=text;
+  box.appendChild(div);box.scrollTop=box.scrollHeight;
+}
+window.onKurumiReply=function(t){addMsg('kurumi',t);say(t,8000);showFace();save()};
+let waiting=false;
+function sendChat(){
+  const inp=$('#chatInput'),t=inp.value.trim();
+  if(!t||waiting)return;
+  inp.value='';addMsg('user',t);save();
+  if(!api()){say('（演示模式：本地回应）');setTimeout(()=>window.onKurumiReply(localReply(t)),600);return}
+  waiting=true;say('…',3000);
+  api().chat(t,JSON.stringify({days:days(),aff:S.aff,todayPomos:S.pomos[todayKey()]||0,history:S.history.slice(-14)}));
+  setTimeout(()=>waiting=false,50000);
+}
+const LR=[[/你好|哈喽|hello|在吗/i,['你来啦！今天也一起加油♡','哼，现在才来，罚你一个番茄钟！']],
+ [/打卡/i,['打卡✓ 一天都没落下，真行！','盖章！这个月要集满哦！']],
+ [/晚安|睡/i,['这么晚…学完就睡，梦里也要有我','快去睡！明天早起背单词！']],
+ [/喜欢|爱/i,['…突、突然说这个！先把这个番茄钟做完再说！','哼哼，那就再多陪你一会♡']],
+ [/累|烦|不想学/i,['过来…休息5分钟，我陪你','不想学就发呆三分钟，然后必须回来！']],
+ [/吃|饿/i,['学你的，零食我帮你看着','饿了？休息时间去吃，别硬扛']]];
+const LF=['嗯嗯，然后呢？回去学习！','这个我记下了…现在，专注！','诶？先开一个番茄钟再说嘛'];
+function localReply(t){for(const[p,r]of LR)if(p.test(t))return r[Math.floor(Math.random()*r.length)];return LF[Math.floor(Math.random()*LF.length)]}
+
+/* ================= 分享图 ================= */
+async function makeShare(){
+  const cv=$('#shareCv'),d=cv.getContext('2d');
+  const g=d.createLinearGradient(0,0,750,1000);
+  g.addColorStop(0,'#FFD9DE');g.addColorStop(.55,'#FFF8F7');g.addColorStop(1,'#FFDCC2');
+  d.fillStyle=g;d.fillRect(0,0,750,1000);
+  d.fillStyle='#B3284B';d.font='bold 44px "Microsoft YaHei"';
+  d.fillText('胡桃的自习室',56,110);
+  d.fillStyle='#534345';d.font='22px "Microsoft YaHei"';
+  d.fillText(new Date().toLocaleDateString('zh-CN')+' · 第 '+(days()+1)+' 天',56,152);
+  if(curFace){try{const im=new Image();im.src=curFace;await im.decode();
+    const s=Math.min(300/im.width,340/im.height);
+    d.drawImage(im,420,180,im.width*s,im.height*s)}catch(e){}}
+  const n=S.pomos[todayKey()]||0;
+  const mins=(S.minutes[todayKey()]||0)+n*U.focusMin,h=(mins/60).toFixed(1);
+  d.fillStyle='#22191B';d.font='bold 34px "Microsoft YaHei"';d.fillText('今日专注',56,300);
+  d.fillStyle='#B3284B';d.font='bold 96px "Microsoft YaHei"';d.fillText(h,56,410);
+  const numW=d.measureText(h).width;
+  d.fillStyle='#22191B';d.font='30px "Microsoft YaHei"';
+  d.fillText('小时',56+numW+14,410);
+  const tk=(S.tasks[todayKey()]||[]).filter(t=>t.done).length;
+  d.font='28px "Microsoft YaHei"';d.fillStyle='#534345';
+  d.fillText('完成 '+n+' 个番茄钟 · 任务 '+tk+' 项 · 连续打卡 '+$('#stStreak').textContent+' 天',56,470);
+  d.fillText('好感度 '+S.aff+'/100 ♥',56,515);
+  for(let i=0;i<Math.min(n,24);i++){
+    d.fillStyle='#B3284B';
+    d.beginPath();
+    const x=64+i%12*46,y=566+Math.floor(i/12)*46;
+    d.roundRect?d.roundRect(x,y,30,30,8):d.rect(x,y,30,30);d.fill()}
+  d.fillStyle='#B3284B';d.font='bold 30px "Microsoft YaHei"';
+  d.fillText('"今天也要喜欢我哦！"',56,930);
+  d.fillStyle='#857375';d.font='18px "Microsoft YaHei"';
+  d.fillText('七濑胡桃粉丝站 · menherachanfans.eu.org',56,968);
+  const url=cv.toDataURL('image/png');
+  if(api()&&api().save_share_image){
+    try{
+      const p=await api().save_share_image(url);
+      toast(p?('分享图已保存：'+p):'分享图保存失败，请重试');
+    }catch(e){toast('分享图保存失败，请重试')}
+  }else{
+    const a=document.createElement('a');a.href=url;a.download='我和胡桃的自习室_'+todayKey()+'.png';
+    document.body.appendChild(a);a.click();a.remove();
+    toast('分享图已保存到「下载」文件夹');
+  }
+  say('发出去了记得@我！♡',6000);
+}
+
+/* ================= 设置 ================= */
+function applyDark(){document.body.classList.toggle('dark',!!cfg.dark)}
+function openModal(){
+  $('#fEp').value=cfg.endpoint||'';$('#fModel').value=cfg.model||'';$('#fKey').value=cfg.apiKey||'';
+  $('#fDark').classList.toggle('on',!!cfg.dark);
+  $('#modal').classList.add('show');
+  if(api())api().get_autostart().then(v=>$('#fAuto').classList.toggle('on',!!v));
+}
+async function saveModal(){
+  cfg={endpoint:$('#fEp').value.trim(),model:$('#fModel').value.trim(),apiKey:$('#fKey').value.trim(),
+       dark:$('#fDark').classList.contains('on')};
+  applyDark();
+  if(api()){await api().save_config(cfg);await api().set_autostart($('#fAuto').classList.contains('on'))}
+  $('#modal').classList.remove('show');toast('已保存');
+}
+
+/* ================= MD3 slider 填充色 ================= */
+function paintRange(el){
+  const min=+el.min,max=+el.max,v=+el.value;
+  el.style.setProperty('--fill',((v-min)/(max-min)*100)+'%');
+}
+
+/* ================= 启动 ================= */
+function waitPy(){
+  return new Promise(r=>{
+    if(window.pywebview&&window.pywebview.api)return r();
+    window.addEventListener('pywebviewready',r,{once:true});
+    setTimeout(r,4000);
+  });
+}
+async function boot(){
+  await waitPy();
+  if(api()){
+    const st=await api().load_state();if(st&&Object.keys(st).length)S={...S,...st};
+    cfg=(await api().load_config())||cfg;
+    applyDark();
+  }
+  try{const u=JSON.parse(localStorage.getItem('kurumiU')||'null');if(u)U={...U,...u}}catch(e){}
+  $('#cFocus').value=U.focusMin;$('#oFocus').textContent=U.focusMin+'分';
+  $('#cBreak').value=U.breakMin;$('#oBreak').textContent=U.breakMin+'分';
+  paintRange($('#cFocus'));paintRange($('#cBreak'));
+  $('#cStrict').classList.toggle('on',!!U.strict);
+  setMode(U.mode==='sw'?'sw':'focus');
+  await loadFaces();
+  $('#bDays').textContent=days()+1;$('#bAff').textContent=S.aff;
+  paint();renderPomos();renderCal();renderWeek();renderTasks();
+  try{if(Notification&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
+  const h=new Date().getHours();
+  const greet=h<5?['这么晚还不睡…我会陪着你的']:h<9?['早上好…再睡五分钟嘛','早安！今天也不许不吃早饭！']:
+    h<13?['该吃午饭了！不许不吃']:h<22?['晚上好！今天还剩几个番茄？','晚自习时间到！手机交出来！']:['凌晨了…学这么狠，我会心疼的'];
+  showFace();say(greet[Math.floor(Math.random()*greet.length)],7000);
+  setInterval(()=>{if(mode==='focus'||mode==='sw')return;
+    say(['菌菇…不要提菌菇…','你在敲键盘吗，辛苦啦','无聊…学完陪我玩嘛','8月22日…你还记得吧？'][Math.floor(Math.random()*4)],5000);
+    showFace()},240000);
+}
+$('#btnStart').onclick=()=>startTimer(U.mode==='sw'?'sw':'focus');
+$('#btnStop').onclick=stopTimer;
+$('#mdFocus').onclick=()=>{if(mode==='idle')setMode('focus')};
+$('#mdStopwatch').onclick=()=>{if(mode==='idle')setMode('sw')};
+$('#cFocus').oninput=e=>{U.focusMin=+e.target.value;$('#oFocus').textContent=U.focusMin+'分';saveU();
+  paintRange(e.target);if(mode==='idle'){total=remain=focusSec();paint()}};
+$('#cBreak').oninput=e=>{U.breakMin=+e.target.value;$('#oBreak').textContent=U.breakMin+'分';saveU();paintRange(e.target)};
+$('#cStrict').onclick=()=>{U.strict=!U.strict;$('#cStrict').classList.toggle('on',U.strict);saveU();
+  say(U.strict?'严格模式！敢切走我就生气！':'哼，这次就宽松点…别得寸进尺',5000)};
+$('#btnTaskAdd').onclick=addTask;
+$('#taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask();e.stopPropagation()});
+['rain','wind','sea','cafe'].forEach(t=>{$('#n'+t[0].toUpperCase()+t.slice(1)).onclick=()=>toggleNoise(t)});
+$('#btnSend').onclick=sendChat;
+$('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();e.stopPropagation()});
+$('#btnShare').onclick=makeShare;
+$('#btnSet').onclick=openModal;
+$('#mClose').onclick=()=>$('#modal').classList.remove('show');
+$('#mSave').onclick=saveModal;
+$('#fAuto').onclick=()=>$('#fAuto').classList.toggle('on');
+$('#fDark').onclick=()=>{cfg.dark=!$('#fDark').classList.contains('on');
+  $('#fDark').classList.toggle('on',!!cfg.dark);applyDark()};
+$('#mReset').onclick=()=>$('#confirm').classList.add('show');
+$('#cNo').onclick=()=>$('#confirm').classList.remove('show');
+$('#cYes').onclick=async()=>{
+  $('#confirm').classList.remove('show');$('#modal').classList.remove('show');
+  if(api())await api().reset_data();
+  S={firstMeet:Date.now(),aff:0,checkins:{},pomos:{},minutes:{},history:[],tasks:{}};
+  U={focusMin:25,breakMin:5,strict:false,mode:'focus'};
+  localStorage.removeItem('kurumiU');
+  $('#cFocus').value=25;$('#oFocus').textContent='25分';
+  $('#cBreak').value=5;$('#oBreak').textContent='5分';
+  paintRange($('#cFocus'));paintRange($('#cBreak'));
+  $('#cStrict').classList.remove('on');
+  mode='idle';$('#btnStart').style.display='';$('#btnStop').style.display='none';
+  setMode('focus');
+  save();paint();renderPomos();renderCal();renderWeek();renderTasks();
+  $('#bDays').textContent=1;$('#bAff').textContent=0;
+  toast('已重置全部数据');say('哼…一切从头开始，这次不许再偷懒！',6000);
+};
+$('#btnTop').onclick=async()=>{
+  if(api()&&api().set_top){const on=await api().set_top();$('#btnTop').classList.toggle('active',on);
+    toast(on?'已置顶':'已取消置顶')}
+};
+$('#btnMin').onclick=()=>api()&&api().minimize&&api().minimize();
+$('#btnQuit').onclick=()=>{save();api()&&api().quit()};
+boot();
+</script>
+</body>
+</html>

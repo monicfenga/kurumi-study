@@ -1,0 +1,11 @@
+# 运行时用户数据（含 API Key，禁止入库）
+自习室存档.json
+自习室配置.json
+.kurumi_meipass
+
+# 构建产物
+__pycache__/
+*.exe
+*.spec
+build/
+dist/
