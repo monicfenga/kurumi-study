@@ -310,12 +310,16 @@ class Api:
                     try:
                         if code==HC_ACTION:
                             k=lpkbd.contents
-                            down=not (wparam & 0x80)
+                            up=bool(k.flags & 0x80)  # LLKHF_UP 在 flags 里，不在 wparam
                             if k.vkCode in (0x12,0xA4,0xA5):
-                                alt[0]=down
-                            elif k.vkCode==0x20 and down and alt[0]:
-                                self.sys_menu()
-                                return 1
+                                alt[0]=not up
+                            elif k.vkCode==0x20 and not up and alt[0]:
+                                h=self._hwnd()
+                                fg=u.GetForegroundWindow()
+                                root=u.GetAncestor(fg,2) if fg else 0
+                                if h and (fg==h or root==h):
+                                    self.sys_menu()
+                                    return 1
                     except Exception:
                         pass
                     return u.CallNextHookEx(0,code,wparam,lpkbd)
