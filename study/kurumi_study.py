@@ -167,6 +167,20 @@ class Api:
         except Exception:
             return ''
 
+    def face_data(self, name):
+        """把贴纸读成 data URL：file:// 图片直接画进 canvas 会被判跨源污染，toDataURL 会抛错。"""
+        try:
+            fn = os.path.basename(str(name))
+            if not fn.lower().endswith('.png'):
+                return ''
+            d = os.path.join(res_dir(), 'assets', 'stickers')
+            if not os.path.isdir(d):
+                d = self.res_base()[len('file:///'):].rstrip('/')
+            with open(os.path.join(d, fn), 'rb') as f:
+                return 'data:image/png;base64,' + base64.b64encode(f.read()).decode('ascii')
+        except Exception:
+            return ''
+
     def res_base(self):
         """贴纸资源目录的 file:// 前缀（打包后指向解包目录）。"""
         d = os.path.join(res_dir(), 'assets', 'stickers')
