@@ -72,11 +72,17 @@ python build.py
 ```
 ├─ build.py               # 一键编译脚本
 ├─ assets/stickers/       # 胡桃表情贴纸（打包时随 exe 打入）
-└─ study/
-   ├─ kurumi_study.py     # Python 宿主：窗口、API、聊天、进程清理
-   ├─ study.html          # 全部 UI（单页，无外部依赖）
-   └─ RESEARCH.md         # 功能调研笔记
+├─ study/
+│  ├─ kurumi_study.py     # Python 宿主：窗口、API、聊天、进程清理
+│  ├─ study.html          # 全部 UI（单页，无外部依赖）
+│  └─ RESEARCH.md         # 功能调研笔记
+├─ web/                   # 网页版专题站源码（浏览器可玩的阉割版，无 AI 功能）
+│  ├─ index.html          # 专题页（线上：menherachanfans.eu.org/stuffs-kurumi_desktop/）
+│  └─ study.html          # 纯网页体验版
+└─ docs/                  # 软文及其配图素材
 ```
+
+exe 为编译产物不进仓库；最新版本下载地址：<https://menherachanfans.eu.org/study-app/%E6%AB%A8%E6%A1%83%E7%9A%84%E8%87%AA%E4%B9%A0%E5%AE%A4.exe>
 
 ## 版权声明
 

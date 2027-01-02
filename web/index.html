@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>胡桃的自习室 · Windows 桌面版 - 七濑胡桃非官方粉丝站</title>
+    <meta name="description" content="《胡桃的自习室》Windows 桌面版：番茄专注、自由秒表、今日任务、白噪音和打卡墙，胡桃坐在旁边陪你。Material Design 3 界面，单文件 exe。">
+    <meta name="keywords" content="七濑胡桃, 胡桃自习室, 番茄钟, 待办, 白噪音, Windows, 粉丝自制">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="./page.css">
+</head>
+
+<body>
+
+    <header class="kd-hero">
+        <div class="kd-wrap kd-hero-grid">
+            <div class="kd-hero-copy">
+                <p class="kd-kicker"> <a href="../">← 回到七濑胡桃非官方粉丝站</a></p>
+                <h1>胡桃的<mark class="kd-mark">自习室</mark></h1>
+                <p class="kd-lead">番茄钟、今日任务、白噪音和打卡墙。写下一件要做的事，按下开始，胡桃坐在旁边陪你把它做完。</p>
+                <p class="kd-cta">
+                    <a class="kd-btn kd-btn-main" href="./files/胡桃的自习室.exe"><i class="bi bi-download" aria-hidden="true"></i> 下载</a>
+                    <a class="kd-btn kd-btn-ghost" href="study.html"><i class="bi bi-play-circle" aria-hidden="true"></i> 在线体验</a>
+                </p>
+            </div>
+            <img src="./shots/study.png" class="kd-win" alt="胡桃的自习室-主界面截图">
+        </div>
+    </header>
+
+    <main class="kd-wrap">
+
+        <section class="kd-showcase" id="features" aria-labelledby="features-title">
+            <div class="kd-showcase-art">
+                <figure>
+                    <img src="./shots/wide.png" width="888" height="1482" loading="lazy" decoding="async" alt="胡桃的自习室-包含的功能展示" class="kd-win">
+                    <figcaption>为展示所有功能而做的宽屏效果图</figcaption>
+                </figure>
+            </div>
+            <div class="kd-showcase-copy">
+                    <p class="kd-tag" aria-hidden="true"><i class="bi bi-hourglass-split" aria-hidden="true"></i> 主要功能</p>
+                    <h2 id="features-title" class="kd-h2">写下一件要做的事，<br>胡桃陪你把它做完</h2>
+                    <ul class="kd-feats">
+                        <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span><b>番茄专注</b>和<b>自由秒表</b>一键切换；专注时长 5 到 60 分钟、休息时长 1 到 15 分钟，自己拉。</span></li>
+                        <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span><b>今日任务</b>：写下要做的事，回车就加；完成一项，胡桃加一点好感。</span></li>
+                        <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span><b>严格模式</b>：专注中切去别的窗口，胡桃会生气，还会扣好感。</span></li>
+                        <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span><b>白噪音</b>三种：棕色噪声、粉色噪声、白色噪声。实时的，移植自第五版「彩虹噪声」（原作者 hexwab）；棕色那档低沉厚实，适合专注。</span></li>
+                        <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span><b>打卡墙</b>：连续天数、本月番茄、累计小时；旁边是本周专注的柱状图。</span></li>
+                        <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span><b>对话框</b>：跟胡桃说点什么，她回你。</span></li>
+                        <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>窗口置顶、开机自动运行、深色模式、重置数据（要再点一次确认）。界面按 Material Design 3 做。</span></li>
+                    </ul>
+                </div>
+        </section>
+
+        <section class="kd-api" id="api" aria-labelledby="api-title">
+            <h2 id="api-title" class="kd-h2"><i class="bi bi-chat-heart" aria-hidden="true"></i> 接上AI模型</h2>
+            <p>对话框默认用内置台词。在设置里填一个 OpenAI 兼容的接口，她就能真正回你的话。</p>
+            <div class="kd-api-grid">
+                <div class="kd-api-card kd-api-free">
+                    <h3><i class="bi bi-gift" aria-hidden="true"></i> 智谱 Bigmodel（有免费模型）</h3>
+                    <p class="kd-api-note">去 <a href="https://docs.bigmodel.cn/cn/guide/start/quick-start" target="_blank" rel="noopener noreferrer">bigmodel 开放平台</a> 注册一个号、拿一个 API Key，按下面填就行。</p>
+                    <dl>
+                        <dt>接口地址</dt>
+                        <dd><code>https://open.bigmodel.cn/api/paas/v4/chat/completions</code></dd>
+                        <dt>模型名</dt>
+                        <dd>我建议先尝试使用<code>GLM-4.7-Flash</code>，输入、输出是免费的。<br>当然，如果你打算使用其他模型的话也可以。</dd>
+                        <dt>API Key</dt>
+                        <dd>你申请的 Key</dd>
+                    </dl>
+                    <p>高峰期可能要排队，遇到不回话等一会儿再发。</p>
+                </div>
+                <div class="kd-api-card">
+                    <h3><i class="bi bi-pc-display" aria-hidden="true"></i> 本地 Ollama</h3>
+                    <p class="kd-api-note">想跑在自己电脑上，装 Ollama 拉一个模型（比如 <code>qwen2.5:7b</code>）就可以。</p>
+                    <dl>
+                        <dt>接口地址</dt>
+                        <dd><code>http://127.0.0.1:11434/v1/chat/completions</code><br>或你自定义的地址</dd>
+                        <dt>模型名</dt>
+                        <dd>你装好的模型全名，如<code>qwen2.5:7b</code></dd>
+                        <dt>API Key</dt>
+                        <dd><code>ollama</code></dd>
+                    </dl>
+                </div>
+            </div>
+            <p class="kd-mb0 kd-small">Key 只存在你本机的配置文件里。接口地址留空，就继续用内置台词。</p>
+        </section>
+
+        <section class="kd-license" id="about" aria-labelledby="about-title">
+            <h2 id="about-title" class="kd-h2">其他信息</h2>
+            <p>程序由<a href="https://b.qianwen.com/apps/qkhomepage_twofoufeb/routes/l5Utxkrh6?entry=pcqwen@gp_dcj_activation_normal_kygdtgppcqw02_1&ch=pcqwen@gp_dcj_activation_normal_kygdtgppcqw02_1&image=brand&dp=&aid=82706337&planid=116877114212&a_creative=__DYNAMIC_CREATIVE_ID__&site_set_name=SITE_SET_PCQQ&click_id=n2qu3zcj3a44o01&from=gdt&uasid=1221694369&qz_gdt=n2qu3zcj3a44o01" target="_blank">千问 Go</a> 制作，100%自豪地使用Vibe Coding。角色形象与美术素材的版权归 JOYNET LLC.、画师ぽむ及《胡桃日记》项目组所有。</p>
+            <p class="kd-mb0">仅供个人非商业使用，请勿倒卖（虽然基本上没有技术含量）。聊天接口与 API Key 由你自己配置。</p>
+        </section>
+    </main>
+
+    <footer class="kd-foot">
+        <p>程序制作：千问 Go · 网页制作：Geticer 2027-01</p>
+        <p class="kd-mb0"><a href="../">← 回到七濑胡桃非官方粉丝站</a></p>
+    </footer>
+</body>
+
+</html>
